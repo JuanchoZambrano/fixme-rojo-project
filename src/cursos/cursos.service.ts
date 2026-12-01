@@ -8,7 +8,9 @@ export class CursosService {
   constructor(private readonly prisma: PrismaService) {}
 
   findAll() {
-    return this.prisma.curso.findMany();
+    return this.prisma.curso.findMany({
+      orderBy: { id: 'asc' },
+    });
   }
 
   async findOne(id: number) {
